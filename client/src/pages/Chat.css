@@ -1,0 +1,220 @@
+/* Whole app */
+.chat-container {
+  display: flex;
+  height: 100vh;
+  background: linear-gradient(135deg, #fffcf5, #f3f4f6);
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* Sidebar */
+.chat-sidebar {
+  width: 25%;
+  background: linear-gradient(180deg, #fffbeb, #fef3c7);
+  border-right: 1px solid #e5e7eb;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-sidebar h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #111827;
+}
+
+.chat-user {
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  transition: all 0.25s ease-in-out;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.chat-user:hover {
+  background: #fde68a;
+  transform: translateX(4px);
+}
+
+.chat-user.active {
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #fff;
+}
+
+/* Avatar */
+.avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #a78bfa, #6366f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: #fff;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+/* Chat window */
+.chat-window {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #e0f2fe, #fdf4ff);
+}
+
+/* Header */
+.chat-header {
+  background: linear-gradient(90deg, #3b82f6, #06b6d4);
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-weight: bold;
+}
+
+.chat-header span {
+  font-size: 14px;
+  color: #f3f4f6;
+}
+
+/* Messages */
+.chat-messages {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(180deg, #f9fafb, #f3f4f6);
+}
+
+.chat-message {
+  max-width: 65%;
+  padding: 12px 16px;
+  border-radius: 18px;
+  font-size: 15px;
+  line-height: 1.4;
+  position: relative;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.chat-message.me {
+  background: linear-gradient(135deg, #22c55e, #16a34a); /* WhatsApp green */
+  color: #fff;
+  margin-left: auto;
+  border-bottom-right-radius: 6px;
+}
+
+.chat-message.them {
+  background: linear-gradient(135deg, #ffffff, #f3f4f6);
+  color: #111827;
+  margin-right: auto;
+  border-bottom-left-radius: 6px;
+}
+
+.chat-timestamp {
+  font-size: 11px;
+  margin-top: 6px;
+  opacity: 0.7;
+  display: block;
+  text-align: right;
+}
+
+/* Input area */
+.chat-input-area {
+  padding: 14px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.chat-input {
+  flex: 1;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;
+  padding: 10px 16px;
+  outline: none;
+  font-size: 14px;
+  transition: 0.2s;
+  background: #f9fafb;
+}
+
+.chat-input:focus {
+  border-color: #f472b6;
+  box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.3); /* Instagram pink */
+}
+
+.chat-send-btn {
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6); /* Insta vibe */
+  color: white;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  transition: 0.25s;
+}
+
+.chat-send-btn:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 4px 10px rgba(139, 92, 246, 0.4);
+}
+
+/* Delete button */
+.delete-btn {
+  position: absolute;
+  top: 6px;
+  right: -28px;
+  opacity: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #ef4444;
+  transition: 0.2s;
+}
+
+.chat-message:hover .delete-btn {
+  opacity: 1;
+}
+
+/* Typing indicator */
+.typing-indicator {
+  display: flex;
+  gap: 4px;
+  margin-left: 12px;
+  margin-top: 4px;
+}
+
+.typing-indicator span {
+  width: 6px;
+  height: 6px;
+  background: #6b7280;
+  border-radius: 50%;
+  display: inline-block;
+  animation: typingBounce 1.2s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(1) {
+  animation-delay: 0s;
+}
+.typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
